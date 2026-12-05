@@ -12,22 +12,26 @@ The objective is to explore whether satellite-derived features can help estimate
 
 ## 2. Data Used
 
-### Sentinel-2 satellite data
+### Sentinel-2 Satellite Data
+The project uses satellite imagery containing four spectral bands:
 
-The project uses four Sentinel-2 spectral bands:
+- **B02:** Blue
+- **B03:** Green
+- **B04:** Red
+- **B08:** Near-Infrared
 
-- **B02:** Blue band
-- **B03:** Green band
-- **B04:** Red band
-- **B08:** Near-Infrared band
+NDWI and NDTI indices are calculated from the satellite bands to extract additional water-related spectral information.
 
-Two additional indices, NDWI and NDTI, are calculated from the satellite bands to provide information about water-related spectral patterns.
+### Simulated Water-Quality Sensor Data
 
-### Water-quality sensor data
+The project uses simulated sensor records containing:
+- Station ID
+- Latitude and longitude
+- Turbidity values (NTU)
 
-A CSV file contains 30 sensor records with station locations (latitude and longitude) and turbidity measurements (NTU).
+These simulated readings are used to assign turbidity labels to satellite patches based on the nearest sensor location.
 
-Each satellite patch is assigned the NTU reading of its nearest sensor, based on the geographical distance from the patch centre.
+**Note:** The sensor readings are simulated and do not represent actual field measurements collected from the Krishna River.
 
 ## 3. Project Workflow
 
@@ -44,9 +48,10 @@ Each satellite patch is assigned the NTU reading of its nearest sensor, based on
 
 The CNN was evaluated using a spatial train-validation split.
 
-| Evaluation metric | Result |
+| Evaluation metric | Validation MSE |
 |---|---:|
-| Majority-label baseline validation MSE | 1.5702 |
+| Predict-the-training-mean baseline | 2.21 |
+| Majority-label baseline validation MSE | 1.57 |
 | Best CNN validation MSE | 0.51 |
 
 ### Validation prediction analysis
